@@ -1,8 +1,12 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AlbertoMorvillo/AStarNet/master/Assets/Images/Raster/AStarBanner.png" alt="AStar.net" width="640">
+</p>
+
 # AStar.net
 
 AStar.net is a lightweight pathfinding library for .NET 10 that implements the A* search algorithm.
 
-The library operates on integer node identifiers and leaves the graph representation entirely under the control of the application. It supports directed weighted connections, custom heuristics, cooperative cancellation, immutable path results, and concurrent searches when the supplied providers are thread-safe.
+The library operates on integer node identifiers and leaves the graph representation entirely under the control of the application. It supports directed weighted connections, custom heuristics, optional candidate tie-breaking, cooperative cancellation, immutable path results, and concurrent searches when the supplied providers are thread-safe.
 
 ## Installation
 
@@ -15,6 +19,8 @@ dotnet add package AStar.net
 Then import the required namespaces:
 
 ```csharp
+using System;
+using System.Collections.Generic;
 using AStarNet;
 using AStarNet.Maps;
 ```
@@ -55,7 +61,7 @@ Path path = pathFinder.FindPath(
     destinationNodeId: 2);
 ```
 
-Without a custom heuristic, AStar.net uses a zero heuristic and behaves like Dijkstra's algorithm.
+Without a custom heuristic, AStar.net uses zero for every estimate and behaves like Dijkstra's algorithm.
 
 ## Reading the result
 
@@ -105,6 +111,9 @@ Heuristic values must be finite and non-negative. To preserve the optimality gua
 - Integer node identifiers
 - Directed weighted connections
 - Custom heuristic providers
+- Built-in 2D and 3D heuristic calculations
+- Optional tie-breaker providers
+- Built-in 2D and 3D line-deviation calculations
 - Immutable path results
 - Cooperative cancellation
 - Deterministic path comparers
@@ -125,9 +134,7 @@ Use the following pages for detailed documentation:
 - [Cancellation and Thread Safety](Cancellation-and-Thread-Safety)
 - [Error Handling and Validation](Error-Handling-and-Validation)
 - [Console Demo](Console-Demo)
-- [Migration to 2.0](Migration-to-2.0)
-
-Some links may remain unavailable until the corresponding pages are created.
+- [Migration from 1.x to 2.0](Migration-from-1.x-to-2.0)
 
 ## Requirements
 
@@ -136,3 +143,6 @@ Some links may remain unavailable until the corresponding pages are created.
 ## License
 
 AStar.net is distributed under the [MIT License](https://github.com/AlbertoMorvillo/AStarNet/blob/master/LICENSE).
+
+Published versions are documented in [GitHub Releases](https://github.com/AlbertoMorvillo/AStarNet/releases) and
+distributed through [NuGet](https://www.nuget.org/packages/AStar.net).

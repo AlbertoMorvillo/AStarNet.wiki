@@ -88,7 +88,8 @@ connections, costs, heuristic estimates, and tie-breaking comparison results.
 
 `GridHeuristic` delegates its Manhattan, Euclidean, and octile formulas to the library's `HeuristicMath` class. The
 line-deviation provider similarly delegates its geometric calculation to `TieBreakerMath.SquaredLineDeviation2D`, so
-the example demonstrates the reusable helpers instead of duplicating their formulas.
+the example demonstrates the reusable helpers instead of duplicating their formulas. See [Tie-Breaking](Tie-Breaking)
+for the provider contract and a smaller standalone example.
 
 ## Rendering portability
 

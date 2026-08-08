@@ -55,6 +55,12 @@ API are not included.
 - Returned values must be finite and non-negative.
 - The heuristic must be admissible for the provider's graph when an optimal result is required.
 
+## Tie-breaking
+
+- Optional tie-breaking is available through `ITieBreakerProvider`.
+- It resolves equal-score candidates and equal-cost parent alternatives without overriding the least-cost rules.
+- `TieBreakerMath` provides reusable 2D and 3D line-deviation calculations.
+
 ## Thread safety
 
 - Every search keeps its mutable state local to the `FindPath` invocation.

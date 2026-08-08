@@ -74,10 +74,9 @@ PathConnection road = new(destinationNodeId: 42, cost: 3.75);
 Connections are directed. The provider may return parallel connections, asymmetric costs, self-connections, or
 zero-cost connections when these are meaningful to its graph.
 
-The library consumes destination identifiers returned by the provider as part of the provider's graph declaration.
-It does not repeatedly ask the same provider to certify every returned destination. A map must therefore remain
-internally coherent: connections should identify nodes for which the provider can subsequently return a connection
-sequence.
+The library treats destination identifiers returned by the provider as part of the graph. It does not call
+`ContainsNode` for every destination before using it. A map must therefore be internally consistent: every returned
+destination should identify a node for which the provider can later return a connection sequence.
 
 ## Deferred enumeration
 

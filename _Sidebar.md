@@ -4,6 +4,7 @@
 - [Getting Started](Getting-Started)
 - [Node Maps](Node-Maps)
 - [Heuristics](Heuristics)
+- [Tie-Breaking](Tie-Breaking)
 - [Finding Paths](Finding-Paths)
 - [Paths and Steps](Paths-and-Steps)
 - [Path Comparisons](Path-Comparisons)

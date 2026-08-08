@@ -45,9 +45,9 @@ result is guaranteed to be optimal when that heuristic is admissible for the gra
 
 ## Tie-breaking
 
-An optional `ITieBreakerProvider` can prioritize two candidate nodes when their A* scores are equal and choose between
-different parents that reach the same node at equal cost. `PathFinder` retains control of score and path-cost
-comparisons, so the provider cannot make a more expensive candidate or route take precedence.
+An optional `ITieBreakerProvider` chooses between candidates that are equal under the main A* cost rules. It can
+resolve equal-score queue entries and equal-cost parent alternatives, but it cannot give priority to a more expensive
+route.
 
 ```csharp
 PathFinder pathFinder = new(
@@ -56,23 +56,19 @@ PathFinder pathFinder = new(
     tieBreakerProvider: tieBreaker);
 ```
 
-`BreakTie` follows the normal comparison convention: a negative result prefers the left candidate, zero expresses no
-preference, and a positive result prefers the right candidate. Implementations must remain stable and provide a
-consistent ordering throughout a search. When tie-breaking is enabled, the search also completes the equal-score
-plateau that contains the destination so equal-cost parent alternatives can still be considered.
+> **Main article:** [Tie-Breaking](Tie-Breaking)
 
-`TieBreakerMath.SquaredLineDeviation2D` and `SquaredLineDeviation3D` provide allocation-free geometric scores for
-providers that prefer candidates closest to the line between the search endpoints. The methods return squared
-cross-product magnitudes: lower values are closer to the line, and no square root or normalization is required when
-comparing candidates from the same search.
+The dedicated guide covers the complete provider contract, a working implementation, the built-in 2D and 3D
+line-deviation helpers, and the performance implications of enabling this behavior.
 
 ## Reusing a pathfinder
 
-`PathFinder` stores its providers but keeps mutable search state inside each invocation. Reuse an instance for
-multiple searches over the same providers instead of recreating it for every call.
+`PathFinder` retains the map and optional providers supplied to its constructor. It does not retain anything from
+completed searches.
 
-The class does not cache graph nodes, connections, or previous results. Changes made to a provider between searches
-are therefore visible to later calls, although providers must remain stable during an individual search.
+The pathfinder does not retain nodes, connections, search state, or results between calls, so the same instance can be
+reused for any number of searches. Changes made to class-based providers between calls are visible to subsequent
+searches. All providers must remain stable while an individual `FindPath` call is running.
 
 ## Cancellation
 

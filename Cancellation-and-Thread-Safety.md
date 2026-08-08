@@ -1,7 +1,7 @@
 # Cancellation and Thread Safety
 
-Pathfinding is synchronous, but long-running searches support cooperative cancellation and safe concurrent use under
-defined provider conditions.
+Pathfinding is synchronous, but long-running searches can be cancelled cooperatively. A `PathFinder` can also serve
+concurrent callers when its providers support concurrent access.
 
 ## Cooperative cancellation
 
@@ -43,11 +43,12 @@ model appropriate to their application, while retaining the cancellation token.
 
 ## `PathFinder` state
 
-A `PathFinder` stores references to its node map and optional heuristic and tie-breaker providers. Mutable state used
-by an individual search is created inside that `FindPath` invocation and is not shared with other searches.
+A `PathFinder` retains the map and optional providers supplied to its constructor, but it does not retain mutable
+search data. Dictionaries, queues, and other search state are created inside each `FindPath` call and discarded when
+that call ends.
 
-Consequently, the same `PathFinder` instance can be used concurrently when all configured providers are safe for
-concurrent use.
+The same `PathFinder` instance can therefore be reused sequentially without carrying data from one search into the
+next. It can also be used concurrently when all configured providers are safe for concurrent use.
 
 ## Provider responsibility
 

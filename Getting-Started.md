@@ -89,5 +89,6 @@ The example produces a path from node `0` to node `2` with a total cost of `3.5`
 
 - Learn the complete [`INodeMap` contract](Node-Maps).
 - Add a graph-aware [heuristic](Heuristics).
+- Resolve equal alternatives with [tie-breaking](Tie-Breaking).
 - Explore [path results and concatenation](Paths-and-Steps).
 - Add [cooperative cancellation](Cancellation-and-Thread-Safety).

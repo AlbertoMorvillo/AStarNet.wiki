@@ -69,7 +69,7 @@ PathFinder pathFinder = new(
     tieBreakerProvider: tieBreaker);
 ```
 
-The provider is fixed for the lifetime of that `PathFinder` instance, just like the map and heuristic provider.
+The provider is fixed for the lifetime of that `PathFinder` instance, as are the map and heuristic provider.
 
 ## Preferring a direct line
 

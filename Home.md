@@ -141,6 +141,8 @@ Use the following pages for detailed documentation:
 
 - .NET 10 or later
 
+AStar.net has no external NuGet package dependencies.
+
 ## License
 
 AStar.net is distributed under the [MIT License](https://github.com/AlbertoMorvillo/AStarNet/blob/master/LICENSE).

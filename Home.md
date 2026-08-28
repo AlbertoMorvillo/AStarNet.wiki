@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AlbertoMorvillo/AStarNet/master/Assets/Images/Raster/AStarBanner.png" alt="AStar.net" width="640">
+  <img src="https://raw.githubusercontent.com/AlbertoMorvillo/AStarNet/master/assets/branding/banner/AStarBanner.png" alt="AStar.net" width="640">
 </p>
 
 # AStar.net

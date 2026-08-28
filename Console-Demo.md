@@ -8,7 +8,7 @@ heuristic, path calculation, and path rendering without introducing a graphical 
 From the repository root:
 
 ```bash
-dotnet run --project Source/Examples/AStarNet.ConsoleDemo/AStarNet.ConsoleDemo.csproj
+dotnet run --project samples/AStarNet.ConsoleDemo/AStarNet.ConsoleDemo.csproj
 ```
 
 The demo requires an interactive terminal large enough to display the grid and information panel.

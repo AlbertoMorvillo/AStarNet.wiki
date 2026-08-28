@@ -21,7 +21,7 @@ The demo requires an interactive terminal large enough to display the grid and i
 | `S` | Set or remove the start. |
 | `D` | Set or remove the destination. |
 | `X` or Space | Add or remove a wall. |
-| `H` | Select the pathfinding mode used to display the path. |
+| `H` | Select the heuristic and tie-breaking configuration used to calculate the displayed path. |
 | Enter | Recalculate paths and latest-run statistics for every mode. |
 | Backspace | Hide the current path. |
 | `R` | Generate a wall layout. |

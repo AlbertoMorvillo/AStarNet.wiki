@@ -56,7 +56,7 @@ remove the optimality guarantee without violating the numeric contract.
 
 ## Cancellation
 
-A cancelled token causes `OperationCanceledException`. Handle it separately from an unreachable destination:
+A canceled token causes `OperationCanceledException`. Handle it separately from an unreachable destination:
 
 ```csharp
 try

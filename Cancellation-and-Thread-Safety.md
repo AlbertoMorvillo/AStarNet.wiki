@@ -1,6 +1,6 @@
 # Cancellation and Thread Safety
 
-Pathfinding is synchronous, but long-running searches can be cancelled cooperatively. A `PathFinder` can also serve
+Pathfinding is synchronous, but long-running searches can be canceled cooperatively. A `PathFinder` can also serve
 concurrent callers when its providers support concurrent access.
 
 ## Cooperative cancellation
@@ -31,7 +31,7 @@ try
 }
 catch (OperationCanceledException)
 {
-    Console.WriteLine("The search was cancelled.");
+    Console.WriteLine("The search was canceled.");
 }
 ```
 

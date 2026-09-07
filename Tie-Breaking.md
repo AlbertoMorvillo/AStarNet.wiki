@@ -1,7 +1,7 @@
 # Tie-Breaking
 
 A* can encounter several candidates that are equally valid according to its main cost rules. A tie-breaker lets an
-application choose a consistent preference between those candidates without taking control of the search algorithm.
+application express a consistent preference between those candidates without taking control of the search algorithm.
 
 Tie-breaking is optional. When no `ITieBreakerProvider` is supplied, `PathFinder` does not apply an explicit secondary
 ordering.
@@ -134,8 +134,8 @@ which candidates can tie.
 ## Cost and performance
 
 A tie-breaker may be called many times, so implementations should avoid allocations and expensive lookups. Enabling
-tie-breaking also makes the search finish the equal-score plateau containing the destination, allowing equal-cost
-parent alternatives to be considered. This can explore more candidates than a search without a tie-breaker.
+tie-breaking also makes the search process all remaining candidates with the same A* score as the destination,
+allowing equal-cost parent alternatives to be considered. This can explore more candidates than a search without a tie-breaker.
 
 ## Validation and thread safety
 

@@ -46,7 +46,7 @@ Step details are examined in path order. The first unequal value determines the 
 
 ```text
 Costs [0, 1, 4] come before [0, 2, 3]
-          ^                     ^
+         ^                   ^
        first difference: 1 < 2
 ```
 

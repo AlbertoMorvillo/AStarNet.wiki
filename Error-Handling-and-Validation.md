@@ -46,6 +46,11 @@ throws `InvalidOperationException`. Existing nodes without outgoing edges must r
 
 A heuristic estimate must be finite and non-negative. Invalid values cause `InvalidOperationException`.
 
+Estimates returned by the provider are validated before use and may be cached for the current search. Reusing an
+estimate does not call the provider again. The provider must return the same `double` value for the same node pair
+during a search; the library does not re-evaluate estimates to detect violations of that requirement. The number and
+order of calls are not part of the contract. Calculated search scores must also remain finite.
+
 The library cannot validate whether an estimate is admissible for a particular graph. An overestimating heuristic may
 remove the optimality guarantee without violating the numeric contract.
 

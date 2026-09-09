@@ -70,6 +70,10 @@ The pathfinder does not retain nodes, connections, search state, or results betw
 reused for any number of searches. Changes made to class-based providers between calls are visible to subsequent
 searches. All providers must remain stable while an individual `FindPath` call is running.
 
+This includes observable map topology, connections, and costs, even when generated on demand, and the `double`
+estimate returned for each node pair. Heuristic estimates may be cached within a call; call count and order are not
+contractual. See [Node Maps](Node-Maps) and [Heuristics](Heuristics) for the complete requirements.
+
 ## Cancellation
 
 Pass a `CancellationToken` when the caller may need to stop a long search:

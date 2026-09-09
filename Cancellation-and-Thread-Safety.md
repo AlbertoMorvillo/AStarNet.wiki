@@ -60,7 +60,15 @@ Thread safety of the complete operation depends on:
 - `ITieBreakerProvider.BreakTie`;
 - any storage those methods access.
 
-If a provider uses mutable collections, it must synchronize them or expose a stable read-only snapshot. AStar.net does
+Synchronizing individual method calls is not sufficient if the observable graph can change between calls in the same
+search. Observable topology, connections, and costs must remain stable throughout each `FindPath` execution, including
+enumeration. Changing the observable map during the current A* search is unsupported and may produce invalid or
+nonoptimal results. Procedural generation is supported, and maps may change between searches.
+
+For the same node pair, the heuristic must return the same `double` value throughout each search. Estimates may be
+cached and reused; the number and order of heuristic calls are not contractual. See [Heuristics](Heuristics).
+
+Coordinate mutations with all active searches or expose a stable read-only snapshot for each search. AStar.net does
 not lock provider objects because it cannot know their ownership or synchronization requirements.
 
 ## Immutable results

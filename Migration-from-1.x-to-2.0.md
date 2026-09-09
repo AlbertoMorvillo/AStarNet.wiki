@@ -20,6 +20,9 @@ API are not included.
 - Implement `INodeMap` using `ContainsNode(int)` and `GetConnections(int)`.
 - `GetConnections` returns directed `PathConnection` values.
 - It returns an empty sequence for an existing node without outgoing connections and `null` for an invalid identifier.
+- Maps may generate connections on demand and change between searches, but observable topology, connections, and
+  costs must remain stable throughout each search. Changing the observable graph during A* is unsupported and may
+  produce invalid or nonoptimal results.
 
 ## Costs
 
@@ -54,6 +57,8 @@ API are not included.
 - Custom heuristics implement `IHeuristicProvider` using integer node IDs.
 - Returned values must be finite and non-negative.
 - The heuristic must be admissible for the provider's graph when an optimal result is required.
+- The same node pair must return the same `double` value during each search. Estimates may be cached and reused;
+  the number and order of `GetHeuristic` calls are not part of the contract.
 
 ## Tie-breaking
 

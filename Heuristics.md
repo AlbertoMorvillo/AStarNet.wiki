@@ -111,7 +111,12 @@ estimates.
 
 ## Performance and thread safety
 
-The heuristic may be evaluated many times. Keep it deterministic, avoid unnecessary allocation, and make repeated
-lookups inexpensive.
+During a single `FindPath` execution, the same `(fromNodeId, toNodeId)` pair must return the same `double` value.
+The pathfinder may cache and reuse estimates. The number and order of calls to `GetHeuristic` are not part of the
+contract; providers must not rely on repeated calls when a better route is found.
+
+The current implementation retains each discovered node's validated estimate in its search state and calculates
+the score by adding the current cost from the start. Estimates are not retained between searches. Avoid unnecessary
+allocation and keep provider lookups inexpensive.
 
 If a `PathFinder` is shared by concurrent callers, its heuristic provider must also support concurrent use.

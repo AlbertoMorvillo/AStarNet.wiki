@@ -2,6 +2,33 @@
 
 A successful search returns an immutable `Path` containing an ordered immutable sequence of `PathStep` values.
 
+## Creating a path
+
+Create a path directly from node IDs and incoming connection costs:
+
+```csharp
+Path path = new(new (int NodeId, double CostFromPrevious)[]
+{
+    (10, 0),
+    (20, 1.25),
+    (30, 2.75)
+});
+```
+
+The constructor accepts `IEnumerable<(int NodeId, double CostFromPrevious)>`, including arrays, lists, and iterators.
+It consumes the sequence once and does not retain it. Keep the input stable during construction.
+Changing the collection afterward does not change the path.
+
+Steps must be ordered from start to destination. The first incoming cost must be zero; every cost must be finite and
+non-negative. Accumulated costs and the hash are calculated during construction. The example has accumulated costs
+`0, 1.25, 4` and a total cost of `4`.
+
+An empty sequence creates an empty path equal to `Path.Empty`, but not necessarily the same instance.
+Null input throws `ArgumentNullException`. Invalid incoming costs throw `ArgumentException`; an overflowing total
+throws `InvalidOperationException`. Iterator exceptions propagate to the caller.
+
+The constructor does not consult a map: the caller is responsible for the node IDs and connections.
+
 ## Path properties
 
 | Property | Meaning |
@@ -68,7 +95,11 @@ Path completePath = Path.Concat(firstPath, secondPath, thirdPath);
 The end node of each non-empty path must equal the start node of the next non-empty path. Their shared boundary node
 appears only once in the result, and accumulated costs are recalculated.
 
-Empty paths are skipped. If no non-empty paths are supplied, `Path.Concat` returns `Path.Empty`.
+Empty paths are skipped. The static `Path.Concat` overloads return `Path.Empty` when no non-empty paths are supplied.
+The instance overload returns the other operand when either operand is empty.
+If only one non-empty path is supplied, that instance is returned without copying. Input sequences are consumed once,
+including any trailing empty paths or invalid elements. Concatenation checks boundary node IDs, not map membership;
+the caller must ensure that the paths belong to the same graph when that matters.
 
 Concatenation throws when consecutive paths are disconnected, an argument is `null`, or the accumulated cost becomes
 non-finite.

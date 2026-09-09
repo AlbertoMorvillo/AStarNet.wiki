@@ -115,6 +115,7 @@ Heuristic values must be finite and non-negative. To preserve the optimality gua
 - Optional tie-breaker providers
 - Built-in 2D and 3D line-deviation calculations
 - Immutable path results
+- Manual path construction from node IDs and incoming costs
 - Cooperative cancellation
 - Deterministic path comparers
 - No ownership of application-specific node content

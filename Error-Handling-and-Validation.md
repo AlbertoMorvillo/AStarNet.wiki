@@ -82,6 +82,12 @@ Exceptions thrown by node maps, heuristic providers, or tie-breaker providers pr
 not replace provider exceptions with `Path.Empty`, because doing so would make invalid data indistinguishable from a
 valid graph with no route.
 
+## Path construction
+
+The public Path constructor checks incoming costs while calculating accumulated costs. Null input throws
+`ArgumentNullException`; invalid costs or a nonzero first cost throw `ArgumentException`; an overflowing total throws
+`InvalidOperationException`. It does not check connections against a map. See [Paths and Steps](Paths-and-Steps).
+
 ## Path concatenation
 
 `Path.Concat` may throw:

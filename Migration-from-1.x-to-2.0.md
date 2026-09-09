@@ -41,7 +41,9 @@ AStar.net 2.0 redesigns the public API and contains breaking changes. The old AP
 - `Path` is immutable and sealed.
 - A result contains an immutable sequence of `PathStep` values.
 - Each step exposes its node ID, cost from the previous step, and accumulated cost from the start.
-- Empty results use `Path.Empty`.
+- Empty search results use `Path.Empty`.
+- A public constructor accepts `(NodeId, CostFromPrevious)` tuples and calculates accumulated costs. It does not
+  validate connections against a map. See [Paths and Steps](Paths-and-Steps).
 - `StartNodeId` and `EndNodeId` provide convenient nullable endpoints.
 - Connected paths can be combined with `Path.Concat`.
 

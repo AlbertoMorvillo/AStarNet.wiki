@@ -1,6 +1,6 @@
 # Node Maps
 
-`INodeMap` is the boundary between AStar.net and an application's graph.
+`INodeMap` tells AStar.net which nodes exist and how they are connected.
 
 ```csharp
 using AStarNet.Maps;
@@ -97,13 +97,10 @@ Any exception raised while producing or enumerating connections propagates to th
 
 ## Mutability and concurrent access
 
-Maps may be procedural or dynamic and generate connections on demand. They may change freely between separate
-searches. During a single `FindPath` execution, observable topology, connections, and traversal costs must remain
-consistent and stable, including during deferred enumeration.
-
-Changing the observable map while the current A* algorithm is running is unsupported and may produce invalid or
-nonoptimal results. This requirement applies to the algorithm regardless of heuristic caching. Coordinate mutations
-with all active searches or provide a stable snapshot for each search.
+Maps may generate connections on demand and change freely between searches. During each `FindPath` call, the
+topology, connections, and costs seen by the pathfinder must stay consistent and stable, including during enumeration.
+Changing them while A* is running is unsupported and may produce invalid or nonoptimal results. Wait for active
+searches to finish before making changes, or give each search a stable snapshot.
 
 The same `PathFinder` can serve concurrent searches only when its node map and optional heuristic and tie-breaker
 providers support concurrent use. See [Cancellation and Thread Safety](Cancellation-and-Thread-Safety).

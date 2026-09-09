@@ -44,7 +44,7 @@ used.
 
 ## What the example demonstrates
 
-`MatrixMap` implements `INodeMap` and keeps coordinates, walls, and connections in provider scope. The demo compares
+`MatrixMap` implements `INodeMap` and manages the grid's coordinates, walls, and connections. The demo compares
 seven pathfinding configurations:
 
 - Dijkstra behavior, created by omitting the heuristic provider;
@@ -58,10 +58,10 @@ seven pathfinding configurations:
 
 The information panel records the path cost and elapsed time of the latest execution of every mode for the current
 map and endpoints. Pressing Enter always generates a new set of results, even when the map and endpoints have not
-changed. These figures are an illustrative runtime snapshot, not a scientific benchmark. Changing a wall or an
+changed. These timings are for comparison in the demo, not reliable benchmarks. Changing a wall or an
 endpoint invalidates them. Pressing `H` then switches immediately between the recorded paths.
 
-The central library usage remains visible in `ConsoleDemoApplication`. Each `PathFinder` is associated with the map
+`ConsoleDemoApplication` configures and calls the library. Each `PathFinder` is associated with the map
 and one heuristic for its entire lifetime:
 
 ```csharp
@@ -83,12 +83,12 @@ PathFinder[] pathFinders =
 ];
 ```
 
-The demo keeps coordinates and wall rendering in provider scope. AStar.net itself only sees integer node identifiers,
+The demo handles coordinates and draws walls. AStar.net itself only sees integer node identifiers,
 connections, costs, heuristic estimates, and tie-breaking comparison results.
 
 `GridHeuristic` delegates its Manhattan, Euclidean, and octile formulas to the library's `HeuristicMath` class. The
 line-deviation provider similarly delegates its geometric calculation to `TieBreakerMath.SquaredLineDeviation2D`, so
-the example demonstrates the reusable helpers instead of duplicating their formulas. See [Tie-Breaking](Tie-Breaking)
+the demo does not need its own copies of these formulas. See [Tie-Breaking](Tie-Breaking)
 for the provider contract and a smaller standalone example.
 
 ## Rendering portability

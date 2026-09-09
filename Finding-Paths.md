@@ -56,23 +56,13 @@ PathFinder pathFinder = new(
     tieBreakerProvider: tieBreaker);
 ```
 
-> **Main article:** [Tie-Breaking](Tie-Breaking)
-
-The dedicated guide covers the complete provider contract, a working implementation, the built-in 2D and 3D
-line-deviation helpers, and the performance implications of enabling this behavior.
+See [Tie-Breaking](Tie-Breaking) for the contract, examples, and performance considerations.
 
 ## Reusing a pathfinder
 
-`PathFinder` retains the map and optional providers supplied to its constructor. It does not retain anything from
-completed searches.
-
-The pathfinder does not retain nodes, connections, search state, or results between calls, so the same instance can be
-reused for any number of searches. Changes made to class-based providers between calls are visible to subsequent
-searches. All providers must remain stable while an individual `FindPath` call is running.
-
-This includes observable map topology, connections, and costs, even when generated on demand, and the `double`
-estimate returned for each node pair. Heuristic estimates may be cached within a call; call count and order are not
-contractual. See [Node Maps](Node-Maps) and [Heuristics](Heuristics) for the complete requirements.
+`PathFinder` keeps its map and optional providers, but no search state or results between calls. You can reuse the
+same instance and change provider data between searches. During a search, providers must follow the stability rules
+in [Node Maps](Node-Maps), [Heuristics](Heuristics), and [Tie-Breaking](Tie-Breaking).
 
 ## Cancellation
 

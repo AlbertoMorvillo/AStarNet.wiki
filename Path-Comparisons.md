@@ -1,10 +1,7 @@
 # Path Comparisons
 
-There is no universal definition of the "best" path after paths have already been calculated. Some applications
-prioritize traversal cost, while others prioritize the number of visited nodes.
-
-For this reason, `Path` does not implement `IComparable<Path>`. AStar.net instead provides two explicit, reusable
-comparers through `PathComparers`.
+`PathComparers` can sort paths by cost or node count. `Path` does not implement `IComparable<Path>` because the
+preferred order depends on the application.
 
 ## Order by cost
 

@@ -1,7 +1,6 @@
 # Migration from 1.x to 2.0
 
-AStar.net 2.0 is a deliberate API redesign and contains significant breaking changes. Compatibility shims for the old
-API are not included.
+AStar.net 2.0 redesigns the public API and contains breaking changes. The old API is no longer supported.
 
 ## Platform
 
@@ -68,7 +67,7 @@ API are not included.
 
 ## Thread safety
 
-- Every search keeps its mutable state local to the `FindPath` invocation.
+- Each `FindPath` call has its own search state.
 - A shared `PathFinder` supports concurrent callers when its map and optional heuristic and tie-breaker providers
   support concurrent use.
 

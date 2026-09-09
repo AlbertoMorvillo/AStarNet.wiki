@@ -46,10 +46,9 @@ throws `InvalidOperationException`. Existing nodes without outgoing edges must r
 
 A heuristic estimate must be finite and non-negative. Invalid values cause `InvalidOperationException`.
 
-Estimates returned by the provider are validated before use and may be cached for the current search. Reusing an
-estimate does not call the provider again. The provider must return the same `double` value for the same node pair
-during a search; the library does not re-evaluate estimates to detect violations of that requirement. The number and
-order of calls are not part of the contract. Calculated search scores must also remain finite.
+Estimates are validated before use and may be reused during the search. AStar.net does not check whether repeated
+calls would return the same value; this is the provider's responsibility. See [Heuristics](Heuristics) for the full
+contract. Calculated search scores must also remain finite.
 
 The library cannot validate whether an estimate is admissible for a particular graph. An overestimating heuristic may
 remove the optimality guarantee without violating the numeric contract.
@@ -96,5 +95,4 @@ valid graph with no route.
 The library validates conditions it can determine reliably: endpoint existence, numeric invariants, null connection
 sequences encountered during traversal, path structure, and cancellation.
 
-The provider remains responsible for the internal semantic consistency of its own graph, including destination IDs,
-connection meaning, changing data, and the relationship between heuristic estimates and real traversal costs.
+The provider must return a consistent graph, keep it stable during searches, and choose a heuristic suited to its costs.

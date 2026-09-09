@@ -1,7 +1,6 @@
 # Tie-Breaking
 
-A* can encounter several candidates that are equally valid according to its main cost rules. A tie-breaker lets an
-application express a consistent preference between those candidates without taking control of the search algorithm.
+A tie-breaker chooses between nodes with equal A* scores or parents that offer equal-cost routes.
 
 Tie-breaking is optional. When no `ITieBreakerProvider` is supplied, `PathFinder` does not apply an explicit secondary
 ordering.
@@ -13,10 +12,7 @@ application control over these otherwise equivalent alternatives. For example, i
 
 - favor candidates closer to the direct line between the start and destination, producing straighter-looking paths;
 - apply a stable secondary order when several candidates have equal A* scores;
-- express a domain-specific preference that matters only when the normal cost rules cannot distinguish candidates.
-
-These preferences apply only to genuine ties. They do not make a more expensive route cheaper and do not guarantee a
-perfect geometric line when the graph, obstacles, or available connections do not allow one.
+- apply another application-specific preference when costs are equal.
 
 ## When a tie occurs
 

@@ -54,8 +54,7 @@ PathFinder pathFinder = new(
 
 ## Built-in calculations
 
-`HeuristicMath` provides common allocation-free formulas while leaving the mapping from node identifiers to
-coordinates under provider control.
+`HeuristicMath` provides distance formulas that do not allocate memory. Your provider supplies the coordinates.
 
 | Method | Dimensions | Movement model |
 | --- | --- | --- |
@@ -115,8 +114,6 @@ During a single `FindPath` execution, the same `(fromNodeId, toNodeId)` pair mus
 The pathfinder may cache and reuse estimates. The number and order of calls to `GetHeuristic` are not part of the
 contract; providers must not rely on repeated calls when a better route is found.
 
-The current implementation retains each discovered node's validated estimate in its search state and calculates
-the score by adding the current cost from the start. Estimates are not retained between searches. Avoid unnecessary
-allocation and keep provider lookups inexpensive.
+Estimates are stored only for the current search. Keep provider lookups inexpensive and avoid unnecessary allocations.
 
 If a `PathFinder` is shared by concurrent callers, its heuristic provider must also support concurrent use.

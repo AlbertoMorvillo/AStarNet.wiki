@@ -38,8 +38,7 @@ catch (OperationCanceledException)
 The token is checked before provider work begins and repeatedly while the graph is explored. Cancellation is not a
 failed path result and therefore does not return `Path.Empty`; it raises `OperationCanceledException`.
 
-`FindPath` is intentionally synchronous. Callers that need asynchronous scheduling may run it using the execution
-model appropriate to their application, while retaining the cancellation token.
+`FindPath` is synchronous. To run it in the background, schedule it in a task and pass the cancellation token.
 
 ## `PathFinder` state
 
@@ -60,16 +59,12 @@ Thread safety of the complete operation depends on:
 - `ITieBreakerProvider.BreakTie`;
 - any storage those methods access.
 
-Synchronizing individual method calls is not sufficient if the observable graph can change between calls in the same
-search. Observable topology, connections, and costs must remain stable throughout each `FindPath` execution, including
-enumeration. Changing the observable map during the current A* search is unsupported and may produce invalid or
-nonoptimal results. Procedural generation is supported, and maps may change between searches.
+Locking individual provider calls is not enough if the graph changes between them. The map must stay consistent and
+stable for the entire search, including enumeration. Wait for all active searches to finish before changing it, or
+provide a stable snapshot for each search. AStar.net does not lock provider objects.
 
-For the same node pair, the heuristic must return the same `double` value throughout each search. Estimates may be
-cached and reused; the number and order of heuristic calls are not contractual. See [Heuristics](Heuristics).
-
-Coordinate mutations with all active searches or expose a stable read-only snapshot for each search. AStar.net does
-not lock provider objects because it cannot know their ownership or synchronization requirements.
+See [Node Maps](Node-Maps#mutability-and-concurrent-access) and [Heuristics](Heuristics#performance-and-thread-safety)
+for the map and heuristic stability requirements.
 
 ## Immutable results
 

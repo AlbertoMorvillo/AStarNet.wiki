@@ -11,7 +11,7 @@
 - [Cancellation and Thread Safety](Cancellation-and-Thread-Safety)
 - [Error Handling and Validation](Error-Handling-and-Validation)
 - [Console Demo](Console-Demo)
-- [Migration from 1.x to 2.0](Migration-from-1.x-to-2.0)
+- [Migration from 1.x to 2.x](Migration-from-1.x-to-2.x)
 
 ---
 

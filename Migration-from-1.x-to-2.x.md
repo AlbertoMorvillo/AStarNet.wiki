@@ -1,6 +1,7 @@
-# Migration from 1.x to 2.0
+# Migration from 1.x to 2.x
 
-AStar.net 2.0 redesigns the public API and contains breaking changes. The old API is no longer supported.
+AStar.net 2.0 introduced a redesigned public API with breaking changes. This migration guidance applies to AStar.net
+2.x. The old API is no longer supported.
 
 ## Platform
 

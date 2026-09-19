@@ -77,7 +77,8 @@ between the search endpoints:
 
 Both methods return a squared score. When candidates are compared against the same start and destination, a lower
 score means that the candidate is closer to the line. Squared values are sufficient for comparison, so the helpers do
-not need a square root.
+not need a square root. When the start and destination coordinates coincide, both helpers return zero after validating
+all arguments.
 
 ```csharp
 using System.Collections.Generic;
